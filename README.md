@@ -44,6 +44,7 @@ private repositories, and all options.
 | Command                           | Description                      |
 | --------------------------------- | -------------------------------- |
 | `npx skills find [query]`         | Search for skills                |
+| `npx skills ask "<request>"`      | Let Claude find the right skill  |
 | `npx skills list`                 | List installed skills            |
 | `npx skills use <source>@<skill>` | Use one skill without installing |
 | `npx skills check`                | Check for available updates      |

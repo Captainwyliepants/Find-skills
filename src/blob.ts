@@ -512,7 +512,7 @@ async function fetchSkillsShPaths(
  * Fetch a skill's full file contents from the skills.sh download API.
  * Returns the files array and content hash, or null on failure.
  */
-async function fetchSkillDownload(
+export async function fetchSkillDownload(
   source: string,
   slug: string
 ): Promise<SkillDownloadResponse | null> {
