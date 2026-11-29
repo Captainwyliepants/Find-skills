@@ -186,6 +186,29 @@ npx skills find typescript
 npx skills find react --owner vercel
 ```
 
+## `skills ask`
+
+Describe what you need in plain words, and Claude finds the skills that fit. It runs in four steps:
+
+1. **Plan.** Claude turns your request into a few short keyword searches.
+2. **Search.** Each search runs against skills.sh, and the results are merged.
+3. **Read.** The SKILL.md of up to 15 top candidates is downloaded, so the ranking sees what each skill actually does.
+4. **Rank.** Claude picks the best matches and says why each one fits, with an install command for each.
+
+```bash
+npx skills ask "turn my meeting notes into tasks"
+npx skills ask "deploy a Next.js app" --owner vercel
+npx skills ask "write better commit messages" --limit 5 --json
+```
+
+| Option            | Description                                         |
+| ----------------- | --------------------------------------------------- |
+| `--owner <owner>` | Search only repositories from a GitHub owner        |
+| `--limit <n>`     | Recommend up to `n` skills (1 to 10, default 3)     |
+| `--json`          | Print the plan, picks, and reasons as JSON          |
+
+Needs Claude API credentials: set `ANTHROPIC_API_KEY`, or sign in with `ant auth login`. Each run makes two Claude requests (model `claude-opus-5-5`). Only real search results are ever shown, so a skill Claude names that skills.sh did not return is dropped.
+
 ## `skills check`
 
 Check installed skills for available updates without reinstalling them:

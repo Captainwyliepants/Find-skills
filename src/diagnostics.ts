@@ -336,6 +336,15 @@ const baseDiagnostics = defineDiagnostics({
       fix: (p: { available: string[] }) => availableSkills(p.available),
     },
 
+    // `skills ask`
+    SKILLS_ASK_NO_CREDENTIALS: {
+      why: 'skills ask needs Claude API credentials.',
+      fix: 'Set ANTHROPIC_API_KEY, or sign in with `ant auth login`, then run the command again.',
+    },
+    SKILLS_ASK_CLAUDE_FAILED: {
+      why: (p: { step: string; reason: string }) => `Claude could not ${p.step}: ${p.reason}`,
+    },
+
     // Programmatic API (src/api). Thrown, or carried as `code` by per-skill failures.
     SKILLS_SOURCE_FETCH_FAILED: {
       why: (p: { source: string; detail: string }) => `Could not fetch ${p.source}: ${p.detail}`,

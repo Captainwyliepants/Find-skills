@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { stringify as stringifyYaml } from 'yaml';
 import { runAdd, parseAddOptions, initTelemetry } from './add.ts';
 import { diagnostics, formatError } from './diagnostics.ts';
+import { runAsk } from './ask.ts';
 import { runFind } from './find.ts';
 import { runInstallFromLock } from './install.ts';
 import { runList } from './list.ts';
@@ -68,6 +69,9 @@ function showBanner(): void {
   console.log(
     `  ${DIM}$${RESET} ${TEXT}npx skills find ${DIM}[query]${RESET}         ${DIM}Search for skills${RESET}`
   );
+  console.log(
+    `  ${DIM}$${RESET} ${TEXT}npx skills ask ${DIM}"<request>"${RESET}      ${DIM}Let Claude find the right skill${RESET}`
+  );
   console.log();
   console.log(
     `  ${DIM}$${RESET} ${TEXT}npx skills update${RESET}               ${DIM}Update installed skills${RESET}`
@@ -108,6 +112,8 @@ function showHelp(): void {
     ['skills find', 'interactive search'],
     ['skills find typescript', 'search by keyword'],
     ['skills find react --owner vercel', 'search within an owner'],
+    ['skills ask "review my pull requests"', 'let Claude pick skills'],
+    ['skills ask "deploy to vercel" --limit 5 --json'],
     ['skills update'],
     ['skills update my-skill', 'update a single skill'],
     ['skills update -g', 'update global skills only'],
@@ -141,9 +147,17 @@ ${BOLD}Manage Skills:${RESET}
   remove [skills]      Remove installed skills
   list, ls             List installed skills
   find [query]         Search for skills interactively
+  ask "<request>"      Describe a need in plain words; Claude searches skills.sh,
+                       reads the top candidates, and recommends the best fits
 
 ${BOLD}Find Options:${RESET}
   --owner <owner>        Search only repositories from a GitHub owner
+
+${BOLD}Ask Options:${RESET}
+  --owner <owner>        Search only repositories from a GitHub owner
+  --limit <n>            Recommend up to n skills (1-10, default 3)
+  --json                 Print the result as JSON
+  (needs ANTHROPIC_API_KEY or an "ant auth login" profile)
 
 ${BOLD}Updates:${RESET}
   update [skills...]   Update skills to latest versions (alias: upgrade)
@@ -359,6 +373,9 @@ async function main(): Promise<void> {
       if (!inAgent) showLogo();
       console.log();
       await runFind(restArgs);
+      break;
+    case 'ask':
+      await runAsk(restArgs);
       break;
     case 'init':
       if (!inAgent) showLogo();
